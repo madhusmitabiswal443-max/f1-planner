@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CODENOVA | AI Criminal Network Intelligence</title>
+
+    <meta
+        name="description"
+        content="CODENOVA — AI-powered criminal network analysis and blockchain evidence intelligence platform."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Interactive graph engine -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.34.1/cytoscape.min.js"></script>
+
+    <link rel="stylesheet" href="nova.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">
+                <div class="logo-c">C</div>
+                <div class="logo-n">N</div>
+            </div>
+
+            <div>
+                <h1>CODENOVA</h1>
+                <p>INTELLIGENCE PLATFORM</p>
+            </div>
+        </div>
+
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+
+            <div>
+                <strong>SYSTEM OPERATIONAL</strong>
+                <small>AI services online</small>
+            </div>
+        </div>
+
+
+        <nav>
+
+            <div class="nav-section">COMMAND CENTER</div>
+
+            <button class="nav-item active" data-page="dashboard">
+                <span>⌂</span>
+                Dashboard
+            </button>
+
+            <button class="nav-item" data-page="network">
+                <span>◎</span>
+                Network Analysis
+            </button>
+
+            <button class="nav-item" data-page="investigations">
+                <span>▣</span>
+                Investigations
+            </button>
+
+            <button class="nav-item" data-page="evidence">
+                <span>⬡</span>
+                Evidence Vault
+            </button>
+
+
+            <div class="nav-section">INTELLIGENCE</div>
+
+            <button class="nav-item" data-page="ai">
+                <span>✦</span>
+                AI Intelligence
+            </button>
+
+            <button class="nav-item" data-page="analytics">
+                <span>◌</span>
+                Analytics
+            </button>
+
+
+            <div class="nav-section">SECURITY</div>
+
+            <button class="nav-item" data-page="audit">
+                <span>⌁</span>
+                Blockchain Audit
+            </button>
+
+            <button class="nav-item" data-page="system">
+                <span>⚙</span>
+                System
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="operator">
+
+                <div class="avatar">CN</div>
+
+                <div>
+                    <strong>CODENOVA OPERATOR</strong>
+                    <small>AUTHORIZED ACCESS</small>
+                </div>
+
+                <span class="online-dot"></span>
+
+            </div>
+
+
+            <div class="secure-badge">
+                <span>⬡</span>
+                BLOCKCHAIN SECURED
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>CODENOVA</span>
+                <b>/</b>
+                <strong id="pageTitle">Dashboard</strong>
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="live">
+                    <span></span>
+                    LIVE SYSTEM
+                </div>
+
+                <button class="notification">
+                    ♢
+                    <i></i>
+                </button>
+
+                <div class="top-avatar">CN</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             DASHBOARD
+        ====================================================== -->
+
+        <section class="page active-page" id="dashboard">
+
+            <div class="hero-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        SMART INDIA HACKATHON 2026 • SIH26189
+                    </span>
+
+                    <h2>
+                        AI-Powered Criminal
+                        <span>Network Intelligence</span>
+                    </h2>
+
+                    <p>
+                        CODENOVA ingests heterogeneous investigation data,
+                        discovers hidden criminal relationships and preserves
+                        evidence integrity through blockchain.
+                    </p>
+
+                </div>
+
+
+                <button class="primary-button" id="newInvestigation">
+                    <span>＋</span>
+                    New Investigation
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-header">
+                        <span>ACTIVE INVESTIGATIONS</span>
+                        <div class="stat-symbol blue">▣</div>
+                    </div>
+
+                    <strong class="counter" data-target="24">0</strong>
+
+                    <div class="stat-footer">
+                        <span class="up">↑ 12.4%</span>
+                        <span>this month</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-header">
+                        <span>ENTITIES ANALYZED</span>
+                        <div class="stat-symbol purple">◎</div>
+                    </div>
+
+                    <strong class="counter" data-target="137">0</strong>
+
+                    <div class="stat-footer">
+                        <span class="up">↑ 8.7%</span>
+                        <span>network growth</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-header">
+                        <span>HIGH-RISK ACTORS</span>
+                        <div class="stat-symbol red">!</div>
+                    </div>
+
+                    <strong class="counter" data-target="18">0</strong>
+
+                    <div class="stat-footer">
+                        <span class="danger">↑ 3</span>
+                        <span>requires review</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-header">
+                        <span>EVIDENCE VERIFIED</span>
+                        <div class="stat-symbol green">✓</div>
+                    </div>
+
+                    <strong>96.8<span class="percent">%</span></strong>
+
+                    <div class="stat-footer">
+                        <span class="up">● VERIFIED</span>
+                        <span>blockchain integrity</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MAIN DASHBOARD GRID -->
+
+            <div class="dashboard-grid">
+
+                <!-- GRAPH -->
+
+                <div class="panel large-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span>NETWORK INTELLIGENCE</span>
+                            <h3>Criminal Network Graph</h3>
+                        </div>
+
+                        <button
+                            class="outline-button"
+                            id="openNetwork"
+                        >
+                            Explore Network →
+                        </button>
+
+                    </div>
+
+
+                    <div class="mini-graph">
+
+                        <div class="graph-lines"></div>
+
+                        <div class="mini-node central">
+                            <div>R</div>
+                            <span>ACT-2048</span>
+                        </div>
+
+                        <div class="mini-node p1">
+                            <div>AS</div>
+                            <span>ACT-1821</span>
+                        </div>
+
+                        <div class="mini-node p2">
+                            <div>MK</div>
+                            <span>ACT-1927</span>
+                        </div>
+
+                        <div class="mini-node crypto">
+                            <div>₿</div>
+                            <span>WLT-8391</span>
+                        </div>
+
+                        <div class="mini-node finance">
+                            <div>₹</div>
+                            <span>ACC-4421</span>
+                        </div>
+
+                        <div class="mini-node comm">
+                            <div>⌁</div>
+                            <span>COM-2190</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="graph-legend">
+
+                        <span>
+                            <i class="person"></i>
+                            Person
+                        </span>
+
+                        <span>
+                            <i class="financial"></i>
+                            Financial
+                        </span>
+
+                        <span>
+                            <i class="crypto"></i>
+                            Crypto
+                        </span>
+
+                        <span>
+                            <i class="communication"></i>
+                            Communication
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AI -->
+
+                <div class="panel ai-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span>AI ENGINE</span>
+                            <h3>Priority Analysis</h3>
+                        </div>
+
+                        <div class="ai-badge">
+                            ● AI ACTIVE
+                        </div>
+
+                    </div>
+
+
+                    <div class="risk-display">
+
+                        <div class="risk-ring">
+
+                            <svg viewBox="0 0 120 120">
+
+                                <circle
+                                    cx="60"
+                                    cy="60"
+                                    r="50"
+                                    class="ring-bg"
+                                />
+
+                                <circle
+                                    cx="60"
+                                    cy="60"
+                                    r="50"
+                                    class="ring-progress"
+                                />
+
+                            </svg>
+
+                            <strong>
+                                87
+                                <small>%</small>
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>NETWORK RISK</span>
+
+                            <h4>HIGH</h4>
+
+                            <p>
+                                Model confidence
+                                <b>94.2%</b>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="ai-findings">
+
+                        <div>
+                            <b>↗</b>
+
+                            <section>
+                                <strong>Centrality Alert</strong>
+                                <p>
+                                    ACT-2048 exhibits unusually high
+                                    network centrality.
+                                </p>
+                            </section>
+                        </div>
+
+
+                        <div>
+                            <b>◎</b>
+
+                            <section>
+                                <strong>Community Detected</strong>
+                                <p>
+                                    Cluster-07 contains 8 connected entities.
+                                </p>
+                            </section>
+                        </div>
+
+
+                        <div>
+                            <b>⌁</b>
+
+                            <section>
+                                <strong>Link Prediction</strong>
+                                <p>
+                                    3 potential hidden relationships identified.
+                                </p>
+                            </section>
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="full-button"
+                        id="viewAI"
+                    >
+                        Open AI Intelligence
+                        <span>→</span>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- DATA PIPELINE -->
+
+            <div class="bottom-grid">
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span>DATA INGESTION</span>
+                            <h3>Multi-Source Pipeline</h3>
+                        </div>
+
+                        <span class="processing">
+                            ● PROCESSING
+                        </span>
+
+                    </div>
+
+
+                    <div class="data-grid">
+
+                        <div class="data-source">
+                            <b>▤</b>
+                            <div>
+                                <strong>248K</strong>
+                                <small>FIR / RECORDS</small>
+                            </div>
+                        </div>
+
+                        <div class="data-source">
+                            <b>₹</b>
+                            <div>
+                                <strong>91K</strong>
+                                <small>FINANCIAL TRAILS</small>
+                            </div>
+                        </div>
+
+                        <div class="data-source">
+                            <b>⌁</b>
+                            <div>
+                                <strong>1.2M</strong>
+                                <small>COMMUNICATION</small>
+                            </div>
+                        </div>
+
+                        <div class="data-source">
+                            <b>₿</b>
+                            <div>
+                                <strong>48K</strong>
+                                <small>CRYPTO TRANSACTIONS</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="pipeline">
+
+                        <span>INGEST</span>
+                        <i>→</i>
+
+                        <span>RESOLVE</span>
+                        <i>→</i>
+
+                        <span>GRAPH</span>
+                        <i>→</i>
+
+                        <span>ML</span>
+                        <i>→</i>
+
+                        <span>SCORE</span>
+                        <i>→</i>
+
+                        <span>ACT</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span>SYSTEM ACTIVITY</span>
+                            <h3>Recent Events</h3>
+                        </div>
+
+                        <button class="text-button">
+                            View all
+                        </button>
+
+                    </div>
+
+
+                    <div class="activity">
+
+                        <div class="activity-item">
+
+                            <i class="green-dot"></i>
+
+                            <div>
+                                <strong>Evidence verified</strong>
+                                <p>
+                                    EV-78421 blockchain verification completed.
+                                </p>
+                                <small>2 minutes ago</small>
+                            </div>
+
+                        </div>
+
+
+                        <div class="activity-item">
+
+                            <i class="blue-dot"></i>
+
+                            <div>
+                                <strong>Network updated</strong>
+                                <p>
+                                    New relationship detected in Cluster-07.
+                                </p>
+                                <small>8 minutes ago</small>
+                            </div>
+
+                        </div>
+
+
+                        <div class="activity-item">
+
+                            <i class="purple-dot"></i>
+
+                            <div>
+                                <strong>AI analysis completed</strong>
+                                <p>
+                                    Risk score generated for ACT-2048.
+                                </p>
+                                <small>14 minutes ago</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BLOCKCHAIN -->
+
+            <div class="blockchain-banner">
+
+                <div class="block-icon">⬡</div>
+
+                <div>
+                    <strong>BLOCKCHAIN EVIDENCE INTEGRITY</strong>
+
+                    <p>
+                        Hyperledger Fabric • IPFS • Cryptographic evidence hashes
+                    </p>
+                </div>
+
+                <div class="verified">
+                    <span></span>
+                    VERIFIED
+                </div>
+
+                <button>→</button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             NETWORK ANALYSIS
+        ====================================================== -->
+
+        <section class="page" id="network">
+
+            <div class="page-title-row">
+
+                <div>
+
+                    <span class="eyebrow">
+                        GRAPH ANALYTICS ENGINE
+                    </span>
+
+                    <h2>Network Analysis</h2>
+
+                    <p>
+                        Resolve entities and expose relationships across
+                        criminal, financial, communication and crypto data.
+                    </p>
+
+                </div>
+
+                <div class="live-graph">
+                    <span></span>
+                    LIVE GRAPH
+                </div>
+
+            </div>
+
+
+            <div class="network-toolbar">
+
+                <div class="search">
+
+                    <span>⌕</span>
+
+                    <input
+                        id="entitySearch"
+                        placeholder="Search entity, actor, account or wallet..."
+                    >
+
+                </div>
+
+
+                <select id="riskFilter">
+
+                    <option value="all">
+                        All Risk Levels
+                    </option>
+
+                    <option value="high">
+                        High Risk
+                    </option>
+
+                    <option value="medium">
+                        Medium Risk
+                    </option>
+
+                    <option value="low">
+                        Low Risk
+                    </option>
+
+                </select>
+
+
+                <button id="resetGraph">
+                    ⟳ Reset
+                </button>
+
+                <button id="fitGraph">
+                    ⛶ Fit
+                </button>
+
+            </div>
+
+
+            <div class="network-layout">
+
+                <div class="cytoscape-panel">
+
+                    <div class="graph-topbar">
+
+                        <div>
+                            <span>INVESTIGATION</span>
+                            <strong>INV-2026-047</strong>
+                        </div>
+
+                        <div class="graph-stat">
+                            <b id="entityCount">12</b>
+                            ENTITIES
+                        </div>
+
+                        <div class="graph-stat">
+                            <b id="relationshipCount">17</b>
+                            RELATIONSHIPS
+                        </div>
+
+                        <div class="graph-stat">
+                            <b>3</b>
+                            COMMUNITIES
+                        </div>
+
+                    </div>
+
+
+                    <div id="cy"></div>
+
+
+                    <div class="graph-controls">
+
+                        <button id="zoomIn">＋</button>
+                        <button id="zoomOut">−</button>
+                        <button id="centerGraph">◎</button>
+
+                    </div>
+
+
+                    <div class="graph-note">
+                        Synthetic demonstration data • Human investigator review required
+                    </div>
+
+                </div>
+
+
+                <!-- ENTITY INSPECTOR -->
+
+                <aside class="entity-panel">
+
+                    <div class="entity-empty" id="entityEmpty">
+
+                        <div class="empty-icon">
+                            ◎
+                        </div>
+
+                        <h3>Select an entity</h3>
+
+                        <p>
+                            Click a node in the network to inspect
+                            its intelligence profile.
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="entity-content"
+                        id="entityContent"
+                        style="display:none"
+                    >
+
+                        <div class="entity-head">
+
+                            <div
+                                class="entity-avatar"
+                                id="entityAvatar"
+                            >
+                                AS
+                            </div>
+
+                            <div>
+                                <span id="entityType">
+                                    PERSON
+                                </span>
+
+                                <h3 id="entityName">
+                                    ACT-1821
+                                </h3>
+
+                                <small id="entityId">
+                                    ENTITY-ID
+                                </small>
+                            </div>
+
+                        </div>
+
+
+                        <div class="risk-card">
+
+                            <div>
+                                <span>RISK SCORE</span>
+
+                                <strong id="entityRisk">
+                                    82
+                                </strong>
+                            </div>
+
+                            <div
+                                class="risk-level high"
+                                id="entityRiskLabel"
+                            >
+                                HIGH
+                            </div>
+
+                        </div>
+
+
+                        <div class="entity-details">
+
+                            <div>
+                                <span>NETWORK CENTRALITY</span>
+                                <strong id="centrality">0.84</strong>
+                            </div>
+
+                            <div>
+                                <span>CONNECTIONS</span>
+                                <strong id="connections">7</strong>
+                            </div>
+
+                            <div>
+                                <span>COMMUNITY</span>
+                                <strong id="community">CLUSTER-07</strong>
+                            </div>
+
+                            <div>
+                                <span>FIRST OBSERVED</span>
+                                <strong id="observed">
+                                    14 FEB 2026
+                                </strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="intel-box">
+
+                            <div class="intel-title">
+                                <span>✦</span>
+                                AI INTERPRETATION
+                            </div>
+
+                            <p id="aiInterpretation">
+                                This entity demonstrates elevated
+                                network centrality and multiple
+                                relationships across financial and
+                                communication datasets.
+                            </p>
+
+                        </div>
+
+
+                        <div class="relationship-list">
+
+                            <div class="section-label">
+                                CONNECTED ENTITIES
+                            </div>
+
+                            <div id="connectedEntities"></div>
+
+                        </div>
+
+
+                        <button
+                            class="investigate-button"
+                            id="investigateEntity"
+                        >
+                            Investigate Entity
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             INVESTIGATIONS
+        ====================================================== -->
+
+        <section class="page" id="investigations">
+
+            <div class="page-title-row">
+
+                <div>
+                    <span class="eyebrow">CASE MANAGEMENT</span>
+                    <h2>Investigations</h2>
+                    <p>
+                        Active and archived criminal network investigations.
+                    </p>
+                </div>
+
+                <button class="primary-button">
+                    ＋ Create Investigation
+                </button>
+
+            </div>
+
+
+            <div class="case-grid">
+
+                <article class="case-card priority">
+
+                    <div class="case-top">
+                        <span class="case-status red-status">HIGH PRIORITY</span>
+                        <span>INV-2026-047</span>
+                    </div>
+
+                    <h3>Cluster-07 Network</h3>
+
+                    <p>
+                        Multi-source criminal network analysis involving
+                        financial and crypto relationships.
+                    </p>
+
+                    <div class="case-meta">
+                        <span>◎ 12 entities</span>
+                        <span>⌁ 17 links</span>
+                        <span>✦ 87% risk</span>
+                    </div>
+
+                    <button class="case-button" data-page="network">
+                        Open Investigation →
+                    </button>
+
+                </article>
+
+
+                <article class="case-card">
+
+                    <div class="case-top">
+                        <span class="case-status blue-status">ANALYZING</span>
+                        <span>INV-2026-041</span>
+                    </div>
+
+                    <h3>Financial Linkage</h3>
+
+                    <p>
+                        Automated entity resolution across financial
+                        transaction records.
+                    </p>
+
+                    <div class="case-meta">
+                        <span>◎ 31 entities</span>
+                        <span>⌁ 44 links</span>
+                        <span>✦ 63% risk</span>
+                    </div>
+
+                    <button class="case-button">
+                        Open Investigation →
+                    </button>
+
+                </article>
+
+
+                <article class="case-card">
+
+                    <div class="case-top">
+                        <span class="case-status green-status">MONITORING</span>
+                        <span>INV-2026-038</span>
+                    </div>
+
+                    <h3>Crypto Network</h3>
+
+                    <p>
+                        Cryptocurrency transaction relationship analysis.
+                    </p>
+
+                    <div class="case-meta">
+                        <span>◎ 19 entities</span>
+                        <span>⌁ 26 links</span>
+                        <span>✦ 42% risk</span>
+                    </div>
+
+                    <button class="case-button">
+                        Open Investigation →
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             EVIDENCE
+        ====================================================== -->
+
+        <section class="page" id="evidence">
+
+            <div class="page-title-row">
+
+                <div>
+                    <span class="eyebrow">CHAIN OF CUSTODY</span>
+                    <h2>Evidence Vault</h2>
+                    <p>
+                        Cryptographically verified evidence records.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="evidence-table">
+
+                <div class="table-head">
+                    <span>Evidence ID</span>
+                    <span>TYPE</span>
+                    <span>CASE</span>
+                    <span>HASH</span>
+                    <span>STATUS</span>
+                </div>
+
+
+                <div class="table-row">
+
+                    <span>EV-78421</span>
+                    <span>FIR RECORD</span>
+                    <span>INV-2026-047</span>
+                    <code>9f72...a821</code>
+                    <b class="verified-text">✓ VERIFIED</b>
+
+                </div>
+
+
+                <div class="table-row">
+
+                    <span>EV-78418</span>
+                    <span>FINANCIAL</span>
+                    <span>INV-2026-047</span>
+                    <code>83ab...91cd</code>
+                    <b class="verified-text">✓ VERIFIED</b>
+
+                </div>
+
+
+                <div class="table-row">
+
+                    <span>EV-78402</span>
+                    <span>CRYPTO</span>
+                    <span>INV-2026-038</span>
+                    <code>71df...44e9</code>
+                    <b class="verified-text">✓ VERIFIED</b>
+
+                </div>
+
+
+                <div class="table-row">
+
+                    <span>EV-78391</span>
+                    <span>COMMUNICATION</span>
+                    <span>INV-2026-041</span>
+                    <code>ab17...d901</code>
+                    <b class="verified-text">✓ VERIFIED</b>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             AI
+        ====================================================== -->
+
+        <section class="page" id="ai">
+
+            <div class="page-title-row">
+
+                <div>
+                    <span class="eyebrow">MACHINE INTELLIGENCE</span>
+                    <h2>AI Intelligence</h2>
+                    <p>
+                        Explainable graph analytics and machine-learning leads.
+                    </p>
+                </div>
+
+                <div class="ai-badge large">
+                    ✦ AI ENGINE ACTIVE
+                </div>
+
+            </div>
+
+
+            <div class="ai-dashboard">
+
+                <div class="ai-main-card">
+
+                    <span class="eyebrow">NETWORK RISK MODEL</span>
+
+                    <h3>Cluster-07</h3>
+
+                    <div class="big-risk">
+                        87<span>%</span>
+                    </div>
+
+                    <div class="risk-meter">
+                        <span></span>
+                    </div>
+
+                    <div class="risk-labels">
+                        <span>LOW</span>
+                        <span>MEDIUM</span>
+                        <span>HIGH</span>
+                    </div>
+
+                    <p>
+                        The model identifies elevated structural risk
+                        based on centrality, community structure,
+                        relationship density and predicted links.
+                    </p>
+
+                </div>
+
+
+                <div class="ai-main-card">
+
+                    <span class="eyebrow">MODEL FINDINGS</span>
+
+                    <div class="finding">
+
+                        <b>01</b>
+
+                        <div>
+                            <strong>Centrality Detection</strong>
+                            <p>
+                                ACT-2048 ranks within the highest
+                                centrality entities in the graph.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="finding">
+
+                        <b>02</b>
+
+                        <div>
+                            <strong>Community Detection</strong>
+                            <p>
+                                Eight entities form a statistically
+                                significant cluster.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="finding">
+
+                        <b>03</b>
+
+                        <div>
+                            <strong>Link Prediction</strong>
+                            <p>
+                                Three potential relationships require
+                                investigator validation.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             ANALYTICS
+        ====================================================== -->
+
+        <section class="page" id="analytics">
+
+            <div class="page-title-row">
+
+                <div>
+                    <span class="eyebrow">GRAPH METRICS</span>
+                    <h2>Analytics</h2>
+                    <p>
+                        Network-level analytical indicators.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="analytics-grid">
+
+                <div class="analytics-card">
+                    <span>NETWORK DENSITY</span>
+                    <strong>0.68</strong>
+                    <small>↑ 9.2% from baseline</small>
+                </div>
+
+                <div class="analytics-card">
+                    <span>AVG. CENTRALITY</span>
+                    <strong>0.41</strong>
+                    <small>Across active networks</small>
+                </div>
+
+                <div class="analytics-card">
+                    <span>COMMUNITIES</span>
+                    <strong>23</strong>
+                    <small>Detected this month</small>
+                </div>
+
+                <div class="analytics-card">
+                    <span>PREDICTED LINKS</span>
+                    <strong>47</strong>
+                    <small>Awaiting validation</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             AUDIT
+        ====================================================== -->
+
+        <section class="page" id="audit">
+
+            <div class="page-title-row">
+
+                <div>
+                    <span class="eyebrow">IMMUTABLE LEDGER</span>
+                    <h2>Blockchain Audit Trail</h2>
+                    <p>
+                        Evidence integrity and chain-of-custody events.
+                    </p>
+                </div>
+
+                <div class="verified-large">
+                    ✓ FABRIC NETWORK ONLINE
+                </div>
+
+            </div>
+
+
+            <div class="audit-list">
+
+                <div class="audit-row">
+                    <div class="audit-icon">✓</div>
+
+                    <div>
+                        <strong>Evidence EV-78421 anchored</strong>
+                        <p>
+                            SHA-256 hash recorded on evidence ledger.
+                        </p>
+                    </div>
+
+                    <code>BLOCK #182941</code>
+
+                    <small>02:41:17 UTC</small>
+                </div>
+
+
+                <div class="audit-row">
+                    <div class="audit-icon">✓</div>
+
+                    <div>
+                        <strong>Evidence EV-78418 verified</strong>
+                        <p>
+                            Integrity verification successful.
+                        </p>
+                    </div>
+
+                    <code>BLOCK #182933</code>
+
+                    <small>02:34:02 UTC</small>
+                </div>
+
+
+                <div class="audit-row">
+                    <div class="audit-icon">✓</div>
+
+                    <div>
+                        <strong>Investigation INV-2026-047 updated</strong>
+                        <p>
+                            Graph state committed to audit trail.
+                        </p>
+                    </div>
+
+                    <code>BLOCK #182910</code>
+
+                    <small>02:17:44 UTC</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             SYSTEM
+        ====================================================== -->
+
+        <section class="page" id="system">
+
+            <div class="page-title-row">
+
+                <div>
+                    <span class="eyebrow">PLATFORM STATUS</span>
+                    <h2>System</h2>
+                    <p>
+                        CODENOVA platform services and architecture.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="system-grid">
+
+                <div class="service">
+                    <span class="service-dot"></span>
+                    <div>
+                        <strong>Graph Analytics Engine</strong>
+                        <small>NetworkX / Neo4j</small>
+                    </div>
+                    <b>ONLINE</b>
+                </div>
+
+                <div class="service">
+                    <span class="service-dot"></span>
+                    <div>
+                        <strong>AI / ML Engine</strong>
+                        <small>Scikit-learn / XGBoost</small>
+                    </div>
+                    <b>ONLINE</b>
+                </div>
+
+                <div class="service">
+                    <span class="service-dot"></span>
+                    <div>
+                        <strong>NLP Engine</strong>
+                        <small>spaCy / Transformers</small>
+                    </div>
+                    <b>ONLINE</b>
+                </div>
+
+                <div class="service">
+                    <span class="service-dot"></span>
+                    <div>
+                        <strong>Evidence Ledger</strong>
+                        <small>Hyperledger Fabric / IPFS</small>
+                    </div>
+                    <b>ONLINE</b>
+                </div>
+
+                <div class="service">
+                    <span class="service-dot"></span>
+                    <div>
+                        <strong>API Gateway</strong>
+                        <small>FastAPI</small>
+                    </div>
+                    <b>ONLINE</b>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">
+    <span>✓</span>
+    <div>
+        <strong>CODENOVA</strong>
+        <p id="toastMessage">Action completed.</p>
+    </div>
+</div>
+
+
+<script src="robin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1465 @@
+/* =========================================================
+   CODENOVA
+   AI-POWERED CRIMINAL NETWORK ANALYSIS
+========================================================= */
+
+
+/* =========================================================
+   PAGE NAVIGATION
+========================================================= */
+
+const navItems = document.querySelectorAll(".nav-item");
+const pages = document.querySelectorAll(".page");
+const pageTitle = document.getElementById("pageTitle");
+
+
+const pageNames = {
+
+    dashboard: "Dashboard",
+    network: "Network Analysis",
+    investigations: "Investigations",
+    evidence: "Evidence Vault",
+    ai: "AI Intelligence",
+    analytics: "Analytics",
+    audit: "Blockchain Audit",
+    system: "System"
+
+};
+
+
+function showPage(pageId) {
+
+    pages.forEach(page => {
+
+        page.classList.remove("active-page");
+
+    });
+
+
+    const selectedPage =
+        document.getElementById(pageId);
+
+    if (selectedPage) {
+
+        selectedPage.classList.add("active-page");
+
+    }
+
+
+    navItems.forEach(item => {
+
+        item.classList.toggle(
+            "active",
+            item.dataset.page === pageId
+        );
+
+    });
+
+
+    if (pageTitle) {
+
+        pageTitle.textContent =
+            pageNames[pageId] || "Dashboard";
+
+    }
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+
+    if (pageId === "network") {
+
+        setTimeout(() => {
+
+            if (cy) {
+
+                cy.resize();
+                cy.fit();
+
+            }
+
+        }, 150);
+
+    }
+
+}
+
+
+navItems.forEach(item => {
+
+    item.addEventListener("click", () => {
+
+        showPage(item.dataset.page);
+
+    });
+
+});
+
+
+document.querySelectorAll("[data-page]").forEach(button => {
+
+    if (!button.classList.contains("nav-item")) {
+
+        button.addEventListener("click", () => {
+
+            showPage(button.dataset.page);
+
+        });
+
+    }
+
+});
+
+
+document
+    .getElementById("openNetwork")
+    ?.addEventListener("click", () => {
+
+        showPage("network");
+
+    });
+
+
+document
+    .getElementById("viewAI")
+    ?.addEventListener("click", () => {
+
+        showPage("ai");
+
+    });
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+const toast = document.getElementById("toast");
+const toastMessage = document.getElementById("toastMessage");
+
+let toastTimer;
+
+
+function showToast(message) {
+
+    toastMessage.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 3000);
+
+}
+
+
+/* =========================================================
+   COUNTER ANIMATION
+========================================================= */
+
+const counters =
+    document.querySelectorAll(".counter");
+
+
+counters.forEach(counter => {
+
+    const target =
+        Number(counter.dataset.target);
+
+    let current = 0;
+
+    const increment =
+        Math.max(1, Math.ceil(target / 35));
+
+
+    const timer = setInterval(() => {
+
+        current += increment;
+
+        if (current >= target) {
+
+            current = target;
+
+            clearInterval(timer);
+
+        }
+
+        counter.textContent =
+            current.toLocaleString();
+
+    }, 30);
+
+});
+
+
+/* =========================================================
+   NEW INVESTIGATION
+========================================================= */
+
+document
+    .getElementById("newInvestigation")
+    ?.addEventListener("click", () => {
+
+        showToast(
+            "Investigation workspace initialized."
+        );
+
+        setTimeout(() => {
+
+            showPage("investigations");
+
+        }, 500);
+
+    });
+
+
+/* =========================================================
+   NETWORK DATA
+========================================================= */
+
+
+/*
+    Synthetic demonstration dataset.
+
+    In the real backend these objects would be returned
+    from FastAPI / Neo4j / graph analytics services.
+*/
+
+
+const entities = [
+
+    {
+        id: "ACT-2048",
+        name: "ACT-2048",
+        type: "PERSON",
+        risk: 87,
+        centrality: "0.96",
+        community: "CLUSTER-07",
+        observed: "09 JAN 2026",
+        color: "red",
+        avatar: "R",
+
+        interpretation:
+            "Highest-centrality entity in the current graph. The model detects relationships spanning financial, communication and cryptocurrency datasets. This is an analytical lead requiring investigator validation.",
+
+    },
+
+
+    {
+        id: "ACT-1821",
+        name: "ACT-1821",
+        type: "PERSON",
+        risk: 82,
+        centrality: "0.84",
+        community: "CLUSTER-07",
+        observed: "14 FEB 2026",
+        color: "blue",
+        avatar: "AS",
+
+        interpretation:
+            "Elevated network centrality with repeated interactions across multiple entity types. Graph structure suggests this entity may act as an important intermediary within Cluster-07."
+
+    },
+
+
+    {
+        id: "ACT-1927",
+        name: "ACT-1927",
+        type: "PERSON",
+        risk: 74,
+        centrality: "0.71",
+        community: "CLUSTER-07",
+        observed: "21 FEB 2026",
+        color: "blue",
+        avatar: "MK",
+
+        interpretation:
+            "Multiple relationships connect this entity to the central cluster. The model assigns medium-high analytical priority based on connectivity and relationship recurrence."
+
+    },
+
+
+    {
+        id: "WLT-8391",
+        name: "WLT-8391",
+        type: "CRYPTO WALLET",
+        risk: 78,
+        centrality: "0.77",
+        community: "CLUSTER-07",
+        observed: "03 MAR 2026",
+        color: "orange",
+        avatar: "₿",
+
+        interpretation:
+            "Cryptocurrency wallet connected to several high-priority entities. Transaction relationships should be validated against available blockchain intelligence."
+
+    },
+
+
+    {
+        id: "ACC-4421",
+        name: "ACC-4421",
+        type: "FINANCIAL",
+        risk: 69,
+        centrality: "0.62",
+        community: "CLUSTER-07",
+        observed: "19 FEB 2026",
+        color: "green",
+        avatar: "₹",
+
+        interpretation:
+            "Financial entity linked to multiple members of Cluster-07. The model identifies a potentially significant relationship pattern."
+
+    },
+
+
+    {
+        id: "COM-2190",
+        name: "COM-2190",
+        type: "COMMUNICATION",
+        risk: 61,
+        centrality: "0.49",
+        community: "CLUSTER-07",
+        observed: "22 FEB 2026",
+        color: "purple",
+        avatar: "⌁",
+
+        interpretation:
+            "Communication metadata establishes repeated contact relationships with entities in the primary community."
+
+    },
+
+
+    {
+        id: "ACT-1755",
+        name: "ACT-1755",
+        type: "PERSON",
+        risk: 57,
+        centrality: "0.43",
+        community: "CLUSTER-04",
+        observed: "17 JAN 2026",
+        color: "blue",
+        avatar: "VP",
+
+        interpretation:
+            "Moderately connected person entity. Additional evidence is required before increasing analytical priority."
+
+    },
+
+
+    {
+        id: "WLT-7210",
+        name: "WLT-7210",
+        type: "CRYPTO WALLET",
+        risk: 48,
+        centrality: "0.32",
+        community: "CLUSTER-04",
+        observed: "09 MAR 2026",
+        color: "orange",
+        avatar: "₿",
+
+        interpretation:
+            "Low-to-medium priority crypto entity. Several indirect relationships have been detected."
+
+    },
+
+
+    {
+        id: "ACC-3382",
+        name: "ACC-3382",
+        type: "FINANCIAL",
+        risk: 44,
+        centrality: "0.28",
+        community: "CLUSTER-04",
+        observed: "27 JAN 2026",
+        color: "green",
+        avatar: "₹",
+
+        interpretation:
+            "Financial account with limited direct connectivity. Continued monitoring may improve confidence."
+
+    },
+
+
+    {
+        id: "COM-4420",
+        name: "COM-4420",
+        type: "COMMUNICATION",
+        risk: 38,
+        centrality: "0.21",
+        community: "CLUSTER-04",
+        observed: "11 MAR 2026",
+        color: "purple",
+        avatar: "⌁",
+
+        interpretation:
+            "Communication entity with relatively low network influence in the current dataset."
+
+    },
+
+
+    {
+        id: "ACT-2017",
+        name: "ACT-2017",
+        type: "PERSON",
+        risk: 31,
+        centrality: "0.17",
+        community: "CLUSTER-09",
+        observed: "02 FEB 2026",
+        color: "blue",
+        avatar: "RK",
+
+        interpretation:
+            "Low-priority person entity with limited observed relationships."
+
+    },
+
+
+    {
+        id: "ACC-1098",
+        name: "ACC-1098",
+        type: "FINANCIAL",
+        risk: 24,
+        centrality: "0.11",
+        community: "CLUSTER-09",
+        observed: "12 MAR 2026",
+        color: "green",
+        avatar: "₹",
+
+        interpretation:
+            "Low-risk financial entity with minimal network connectivity."
+
+    }
+
+];
+
+
+const relationships = [
+
+    ["ACT-2048", "ACT-1821", "ASSOCIATED"],
+    ["ACT-2048", "ACT-1927", "ASSOCIATED"],
+    ["ACT-2048", "WLT-8391", "TRANSACTION"],
+    ["ACT-2048", "ACC-4421", "FINANCIAL"],
+    ["ACT-2048", "COM-2190", "COMMUNICATION"],
+
+    ["ACT-1821", "ACC-4421", "FINANCIAL"],
+    ["ACT-1821", "COM-2190", "COMMUNICATION"],
+
+    ["ACT-1927", "WLT-8391", "TRANSACTION"],
+    ["ACT-1927", "COM-2190", "COMMUNICATION"],
+
+    ["WLT-8391", "ACC-4421", "TRANSFER"],
+
+    ["ACT-1755", "WLT-7210", "TRANSACTION"],
+    ["ACT-1755", "ACC-3382", "FINANCIAL"],
+    ["WLT-7210", "ACC-3382", "TRANSFER"],
+
+    ["COM-4420", "ACT-1755", "COMMUNICATION"],
+
+    ["ACT-2017", "ACC-1098", "FINANCIAL"],
+
+    ["ACT-1927", "ACT-1755", "LINKED"],
+    ["ACC-4421", "ACC-3382", "TRANSFER"]
+
+];
+
+
+function getEntity(id) {
+
+    return entities.find(
+        entity => entity.id === id
+    );
+
+}
+
+
+/* =========================================================
+   CYTOSCAPE
+========================================================= */
+
+let cy = null;
+
+
+function createGraph() {
+
+    if (!window.cytoscape) {
+
+        console.error(
+            "Cytoscape.js failed to load."
+        );
+
+        return;
+
+    }
+
+
+    const nodes = entities.map(entity => ({
+
+        data: {
+
+            id: entity.id,
+
+            label: entity.name,
+
+            type: entity.type,
+
+            risk: entity.risk,
+
+            color: entity.color
+
+        }
+
+    }));
+
+
+    const edges = relationships.map(
+        (relationship, index) => ({
+
+            data: {
+
+                id: `edge-${index}`,
+
+                source: relationship[0],
+
+                target: relationship[1],
+
+                label: relationship[2]
+
+            }
+
+        })
+    );
+
+
+    cy = cytoscape({
+
+        container:
+            document.getElementById("cy"),
+
+        elements: {
+
+            nodes,
+            edges
+
+        },
+
+
+        layout: {
+
+            name: "cose",
+
+            animate: true,
+
+            animationDuration: 800,
+
+            padding: 55,
+
+            nodeRepulsion: 9000,
+
+            idealEdgeLength: 150,
+
+            gravity: 0.5
+
+        },
+
+
+        style: [
+
+            {
+                selector: "node",
+
+                style: {
+
+                    "background-color":
+                        function(node) {
+
+                            const entity =
+                                getEntity(node.id());
+
+                            if (!entity) {
+                                return "#3b82f6";
+                            }
+
+                            const colors = {
+
+                                red: "#ef4444",
+                                blue: "#3b82f6",
+                                orange: "#f59e0b",
+                                green: "#22c55e",
+                                purple: "#8b5cf6"
+
+                            };
+
+                            return colors[
+                                entity.color
+                            ];
+
+                        },
+
+                    "width": function(node) {
+
+                        const risk =
+                            node.data("risk");
+
+                        return 22 + risk / 7;
+
+                    },
+
+                    "height": function(node) {
+
+                        const risk =
+                            node.data("risk");
+
+                        return 22 + risk / 7;
+
+                    },
+
+                    "label": "data(label)",
+
+                    "color": "#9ca9b9",
+
+                    "font-size": "8px",
+
+                    "font-family":
+                        "JetBrains Mono",
+
+                    "text-valign": "bottom",
+
+                    "text-margin-y": "9px",
+
+                    "text-outline-width": 3,
+
+                    "text-outline-color":
+                        "#070b11",
+
+                    "border-width": 1,
+
+                    "border-color": "#ffffff",
+
+                    "border-opacity": .25,
+
+                    "overlay-opacity": 0,
+
+                    "shadow-blur": 15,
+
+                    "shadow-opacity": .3
+
+                }
+
+            },
+
+
+            {
+                selector: "edge",
+
+                style: {
+
+                    "width": 1,
+
+                    "line-color":
+                        "rgba(91,105,126,.38)",
+
+                    "target-arrow-color":
+                        "rgba(91,105,126,.38)",
+
+                    "target-arrow-shape":
+                        "triangle",
+
+                    "curve-style":
+                        "bezier",
+
+                    "arrow-scale": .5,
+
+                    "label": "data(label)",
+
+                    "font-size": "5px",
+
+                    "color": "#4e5d71",
+
+                    "text-background-color":
+                        "#070b11",
+
+                    "text-background-opacity": 1,
+
+                    "text-background-padding": "2px",
+
+                    "text-rotation":
+                        "autorotate"
+
+                }
+
+            },
+
+
+            {
+                selector: "node:selected",
+
+                style: {
+
+                    "border-width": 3,
+
+                    "border-color": "#22d3ee",
+
+                    "shadow-color": "#22d3ee",
+
+                    "shadow-blur": 25,
+
+                    "shadow-opacity": .8
+
+                }
+
+            },
+
+
+            {
+                selector: ".dimmed",
+
+                style: {
+
+                    "opacity": .13
+
+                }
+
+            },
+
+
+            {
+                selector: ".highlight",
+
+                style: {
+
+                    "border-width": 3,
+
+                    "border-color": "#22d3ee",
+
+                    "shadow-color": "#22d3ee",
+
+                    "shadow-blur": 20,
+
+                    "shadow-opacity": .75,
+
+                    "opacity": 1
+
+                }
+
+            },
+
+
+            {
+                selector: ".edge-highlight",
+
+                style: {
+
+                    "width": 3,
+
+                    "line-color": "#22d3ee",
+
+                    "target-arrow-color":
+                        "#22d3ee",
+
+                    "opacity": 1
+
+                }
+
+            }
+
+        ]
+
+    });
+
+
+    cy.on("tap", "node", function(event) {
+
+        const node =
+            event.target;
+
+        const entity =
+            getEntity(node.id());
+
+        if (entity) {
+
+            selectEntity(entity);
+
+        }
+
+    });
+
+
+    cy.on("mouseover", "node", function(event) {
+
+        document.body.style.cursor =
+            "pointer";
+
+    });
+
+
+    cy.on("mouseout", "node", function() {
+
+        document.body.style.cursor =
+            "default";
+
+    });
+
+
+    updateCounts();
+
+}
+
+
+/* =========================================================
+   ENTITY INSPECTOR
+========================================================= */
+
+function selectEntity(entity) {
+
+    const empty =
+        document.getElementById("entityEmpty");
+
+    const content =
+        document.getElementById("entityContent");
+
+
+    empty.style.display = "none";
+
+    content.style.display = "block";
+
+
+    document.getElementById("entityAvatar")
+        .textContent =
+        entity.avatar;
+
+
+    document.getElementById("entityType")
+        .textContent =
+        entity.type;
+
+
+    document.getElementById("entityName")
+        .textContent =
+        entity.name;
+
+
+    document.getElementById("entityId")
+        .textContent =
+        `ENTITY-ID • ${entity.id}`;
+
+
+    document.getElementById("entityRisk")
+        .textContent =
+        entity.risk;
+
+
+    const riskLabel =
+        document.getElementById(
+            "entityRiskLabel"
+        );
+
+
+    riskLabel.textContent =
+        entity.risk >= 70
+            ? "HIGH"
+            : entity.risk >= 40
+                ? "MEDIUM"
+                : "LOW";
+
+
+    riskLabel.className =
+        `risk-level ${
+            entity.risk >= 70
+                ? "high"
+                : entity.risk >= 40
+                    ? "medium"
+                    : "low"
+        }`;
+
+
+    document.getElementById("centrality")
+        .textContent =
+        entity.centrality;
+
+
+    const connected =
+        relationships
+            .filter(
+                r =>
+                    r[0] === entity.id ||
+                    r[1] === entity.id
+            );
+
+
+    document.getElementById("connections")
+        .textContent =
+        connected.length;
+
+
+    document.getElementById("community")
+        .textContent =
+        entity.community;
+
+
+    document.getElementById("observed")
+        .textContent =
+        entity.observed;
+
+
+    document.getElementById(
+        "aiInterpretation"
+    ).textContent =
+        entity.interpretation;
+
+
+    const connectionContainer =
+        document.getElementById(
+            "connectedEntities"
+        );
+
+
+    connectionContainer.innerHTML = "";
+
+
+    connected.slice(0, 6).forEach(link => {
+
+        const otherId =
+            link[0] === entity.id
+                ? link[1]
+                : link[0];
+
+
+        const other =
+            getEntity(otherId);
+
+
+        if (!other) return;
+
+
+        const div =
+            document.createElement("div");
+
+
+        div.className =
+            "connection";
+
+
+        div.innerHTML = `
+
+            <div>
+                <strong>${other.name}</strong>
+                <span>${other.type}</span>
+            </div>
+
+            <span>${link[2]}</span>
+
+        `;
+
+
+        div.addEventListener(
+            "click",
+            () => selectEntity(other)
+        );
+
+
+        connectionContainer.appendChild(div);
+
+    });
+
+
+    if (cy) {
+
+        cy.elements()
+            .removeClass(
+                "highlight dimmed edge-highlight"
+            );
+
+
+        const selectedNode =
+            cy.getElementById(entity.id);
+
+
+        const neighbourhood =
+            selectedNode
+                .closedNeighborhood();
+
+
+        cy.elements()
+            .not(neighbourhood)
+            .addClass("dimmed");
+
+
+        selectedNode
+            .addClass("highlight");
+
+
+        selectedNode
+            .connectedEdges()
+            .addClass("edge-highlight");
+
+    }
+
+}
+
+
+/* =========================================================
+   GRAPH CONTROLS
+========================================================= */
+
+document
+    .getElementById("zoomIn")
+    ?.addEventListener("click", () => {
+
+        if (!cy) return;
+
+        cy.zoom({
+
+            level:
+                cy.zoom() * 1.2,
+
+            renderedPosition: {
+                x: cy.width() / 2,
+                y: cy.height() / 2
+            }
+
+        });
+
+    });
+
+
+document
+    .getElementById("zoomOut")
+    ?.addEventListener("click", () => {
+
+        if (!cy) return;
+
+        cy.zoom({
+
+            level:
+                cy.zoom() / 1.2,
+
+            renderedPosition: {
+                x: cy.width() / 2,
+                y: cy.height() / 2
+            }
+
+        });
+
+    });
+
+
+document
+    .getElementById("fitGraph")
+    ?.addEventListener("click", () => {
+
+        if (!cy) return;
+
+        cy.elements()
+            .removeClass(
+                "highlight dimmed edge-highlight"
+            );
+
+        cy.fit(
+            cy.elements(),
+            60
+        );
+
+    });
+
+
+document
+    .getElementById("centerGraph")
+    ?.addEventListener("click", () => {
+
+        if (!cy) return;
+
+        cy.center();
+
+    });
+
+
+document
+    .getElementById("resetGraph")
+    ?.addEventListener("click", () => {
+
+        if (!cy) return;
+
+        cy.elements()
+            .removeClass(
+                "highlight dimmed edge-highlight"
+            );
+
+        cy.layout({
+
+            name: "cose",
+
+            animate: true,
+
+            animationDuration: 700,
+
+            padding: 55,
+
+            nodeRepulsion: 9000,
+
+            idealEdgeLength: 150
+
+        }).run();
+
+        clearSearch();
+
+        showToast(
+            "Network graph reset."
+        );
+
+    });
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+const searchInput =
+    document.getElementById(
+        "entitySearch"
+    );
+
+
+searchInput?.addEventListener(
+    "input",
+    function() {
+
+        if (!cy) return;
+
+
+        const query =
+            this.value
+                .trim()
+                .toLowerCase();
+
+
+        if (!query) {
+
+            cy.elements()
+                .removeClass(
+                    "highlight dimmed edge-highlight"
+                );
+
+            return;
+
+        }
+
+
+        const matches =
+            entities.filter(entity =>
+
+                entity.id
+                    .toLowerCase()
+                    .includes(query)
+
+                ||
+
+                entity.name
+                    .toLowerCase()
+                    .includes(query)
+
+                ||
+
+                entity.type
+                    .toLowerCase()
+                    .includes(query)
+
+            );
+
+
+        cy.elements()
+            .addClass("dimmed");
+
+
+        matches.forEach(entity => {
+
+            const node =
+                cy.getElementById(entity.id);
+
+
+            node
+                .removeClass("dimmed")
+                .addClass("highlight");
+
+
+            node
+                .connectedEdges()
+                .removeClass("dimmed")
+                .addClass("edge-highlight");
+
+        });
+
+
+        if (matches.length === 1) {
+
+            selectEntity(matches[0]);
+
+            cy.animate({
+
+                center: {
+                    eles:
+                        cy.getElementById(
+                            matches[0].id
+                        )
+                },
+
+                zoom: 1.4,
+
+                duration: 400
+
+            });
+
+        }
+
+    }
+);
+
+
+function clearSearch() {
+
+    if (!searchInput) return;
+
+    searchInput.value = "";
+
+}
+
+
+/* =========================================================
+   RISK FILTER
+========================================================= */
+
+document
+    .getElementById("riskFilter")
+    ?.addEventListener(
+        "change",
+        function() {
+
+            if (!cy) return;
+
+
+            const value =
+                this.value;
+
+
+            cy.nodes().forEach(node => {
+
+                const risk =
+                    Number(
+                        node.data("risk")
+                    );
+
+
+                let visible = true;
+
+
+                if (value === "high") {
+
+                    visible =
+                        risk >= 70;
+
+                }
+
+
+                if (value === "medium") {
+
+                    visible =
+                        risk >= 40 &&
+                        risk < 70;
+
+                }
+
+
+                if (value === "low") {
+
+                    visible =
+                        risk < 40;
+
+                }
+
+
+                node.style(
+                    "display",
+                    visible
+                        ? "element"
+                        : "none"
+                );
+
+
+                node
+                    .connectedEdges()
+                    .forEach(edge => {
+
+                        const source =
+                            edge.source();
+
+
+                        const target =
+                            edge.target();
+
+
+                        if (
+                            source.style(
+                                "display"
+                            ) === "none"
+
+                            ||
+
+                            target.style(
+                                "display"
+                            ) === "none"
+                        ) {
+
+                            edge.style(
+                                "display",
+                                "none"
+                            );
+
+                        } else {
+
+                            edge.style(
+                                "display",
+                                "element"
+                            );
+
+                        }
+
+                    });
+
+            });
+
+
+            updateCounts();
+
+        }
+    );
+
+
+function updateCounts() {
+
+    if (!cy) return;
+
+
+    const visibleNodes =
+        cy.nodes().filter(
+            node =>
+                node.style(
+                    "display"
+                ) !== "none"
+        );
+
+
+    const visibleEdges =
+        cy.edges().filter(
+            edge =>
+                edge.style(
+                    "display"
+                ) !== "none"
+        );
+
+
+    const entityCount =
+        document.getElementById(
+            "entityCount"
+        );
+
+
+    const relationshipCount =
+        document.getElementById(
+            "relationshipCount"
+        );
+
+
+    if (entityCount) {
+
+        entityCount.textContent =
+            visibleNodes.length;
+
+    }
+
+
+    if (relationshipCount) {
+
+        relationshipCount.textContent =
+            visibleEdges.length;
+
+    }
+
+}
+
+
+/* =========================================================
+   INVESTIGATE ENTITY
+========================================================= */
+
+document
+    .getElementById("investigateEntity")
+    ?.addEventListener(
+        "click",
+        () => {
+
+            const name =
+                document.getElementById(
+                    "entityName"
+                )?.textContent;
+
+
+            showToast(
+                `Investigation workspace opened for ${name}.`
+            );
+
+        }
+    );
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+document
+    .querySelector(".notification")
+    ?.addEventListener(
+        "click",
+        () => {
+
+            showToast(
+                "3 new intelligence events."
+            );
+
+        }
+    );
+
+
+/* =========================================================
+   BLOCKCHAIN BAR
+========================================================= */
+
+document
+    .querySelector(".blockchain-banner button")
+    ?.addEventListener(
+        "click",
+        () => {
+
+            showPage("audit");
+
+        }
+    );
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        createGraph();
+
+    }
+);

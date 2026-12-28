@@ -1,0 +1,1126 @@
+/* =====================================
+            F1 VARIABLES
+===================================== */
+
+:root{
+
+    --accent:#e10600;
+
+    --glass:rgba(255,255,255,0.10);
+
+    --border:rgba(255,255,255,0.18);
+
+    --text:#ffffff;
+
+    --shadow:0 10px 35px rgba(0,0,0,.45);
+
+}
+
+/* =====================================
+              RESET
+===================================== */
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    color:var(--text);
+
+    background-image:url("ferrari.jpg");
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    background-attachment:fixed;
+
+    transition:
+    background-image .6s ease,
+    background-color .4s ease;
+
+}
+
+/* =====================================
+        DARK OVERLAY
+===================================== */
+
+.background-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+
+    linear-gradient(
+
+    rgba(0,0,0,.62),
+
+    rgba(0,0,0,.62)
+
+    );
+
+    backdrop-filter:blur(3px);
+
+    z-index:-1;
+
+}
+
+/* =====================================
+        MAIN CONTAINER
+===================================== */
+
+.container{
+
+    width:min(1450px,94%);
+
+    margin:auto;
+
+    padding:35px 0 50px;
+
+}
+
+/* =====================================
+        GLASS STYLE
+===================================== */
+
+.glass{
+
+    background:var(--glass);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid var(--border);
+
+    border-radius:24px;
+
+    box-shadow:var(--shadow);
+
+}
+
+/* =====================================
+             HEADER
+===================================== */
+
+.header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:28px;
+
+    margin-bottom:22px;
+
+}
+
+.header-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.title{
+
+    font-family:'Orbitron',sans-serif;
+
+    font-size:2.4rem;
+
+    letter-spacing:2px;
+
+    font-weight:800;
+
+    text-transform:uppercase;
+
+}
+
+.subtitle{
+
+    opacity:.85;
+
+    font-size:.95rem;
+
+}
+
+/* =====================================
+         TEAM SELECTOR
+===================================== */
+
+.header-right{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.header-right label{
+
+    font-weight:600;
+
+}
+
+#teamSelect{
+
+    width:220px;
+
+    padding:12px 14px;
+
+    border-radius:14px;
+
+    border:1px solid rgba(255,255,255,.25);
+
+    background:rgba(255,255,255,.12);
+
+    color:white;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+    outline:none;
+
+}
+
+#teamSelect option{
+
+    color:black;
+
+}
+
+/* =====================================
+          DRIVER RADIO
+===================================== */
+
+.radio-box{
+
+    padding:24px;
+
+    margin-bottom:18px;
+
+}
+
+.radio-box h2{
+
+    font-family:'Orbitron',sans-serif;
+
+    margin-bottom:18px;
+
+}
+
+.radio-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+#radioMessage{
+
+    flex:1;
+
+    font-size:1rem;
+
+    line-height:1.6;
+
+}
+
+#newRadio{
+
+    padding:12px 20px;
+
+}
+
+/* =====================================
+          MOTIVATION BAR
+===================================== */
+
+.motivation-box{
+
+    padding:18px 24px;
+
+    margin-bottom:26px;
+
+    text-align:center;
+
+}
+
+#motivationText{
+
+    font-size:1.02rem;
+
+    font-weight:600;
+
+    letter-spacing:.4px;
+
+}
+
+/* =====================================
+        BUTTONS
+===================================== */
+
+button{
+
+    background:var(--accent);
+
+    color:white;
+
+    border:none;
+
+    border-radius:14px;
+
+    padding:12px 18px;
+
+    cursor:pointer;
+
+    font-family:'Poppins',sans-serif;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+
+    0 0 18px var(--accent);
+
+}
+
+/* =====================================
+          INPUTS
+===================================== */
+
+input,
+select,
+textarea{
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+input[type=text],
+textarea{
+
+    width:100%;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:14px;
+
+    padding:12px 15px;
+
+    outline:none;
+
+}
+
+input::placeholder,
+textarea::placeholder{
+
+    color:rgba(255,255,255,.65);
+
+}
+/* =====================================
+          WEEKLY PLANNER
+===================================== */
+
+.planner-box{
+
+    padding:28px;
+
+    margin-bottom:30px;
+
+}
+
+.planner-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:25px;
+
+}
+
+.planner-top h2{
+
+    font-family:'Orbitron',sans-serif;
+
+    letter-spacing:1px;
+
+}
+
+.planner-buttons{
+
+    display:flex;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+}
+
+/* =====================================
+          PROGRESS BAR
+===================================== */
+
+.progress-wrapper{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    margin-bottom:25px;
+
+}
+
+.progress-bar{
+
+    flex:1;
+
+    height:14px;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    background:rgba(255,255,255,.12);
+
+}
+
+#progressFill{
+
+    width:0%;
+
+    height:100%;
+
+    border-radius:20px;
+
+    background:linear-gradient(
+
+        90deg,
+
+        var(--accent),
+
+        #ffffff
+
+    );
+
+    transition:.4s;
+
+}
+
+#progressText{
+
+    min-width:55px;
+
+    font-weight:700;
+
+    text-align:right;
+
+}
+
+/* =====================================
+          TABLE
+===================================== */
+
+.planner-table{
+
+    overflow-x:auto;
+
+    margin-bottom:22px;
+
+}
+
+#plannerTable{
+
+    width:100%;
+
+    min-width:900px;
+
+    border-collapse:collapse;
+
+    overflow:hidden;
+
+}
+
+#plannerTable th{
+
+    background:rgba(255,255,255,.12);
+
+    font-family:'Orbitron',sans-serif;
+
+    font-size:.9rem;
+
+    letter-spacing:1px;
+
+    padding:15px;
+
+    text-align:center;
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+#plannerTable td{
+
+    padding:14px;
+
+    text-align:center;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    background:rgba(255,255,255,.04);
+
+}
+
+#plannerTable tr:hover td{
+
+    background:rgba(255,255,255,.09);
+
+}
+
+/* =====================================
+          OBJECTIVE NAME
+===================================== */
+
+.objective-name{
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    text-align:left;
+
+    padding-left:14px;
+
+    transition:.25s;
+
+}
+
+.objective-name:hover{
+
+    color:var(--accent);
+
+}
+
+/* =====================================
+            CHECKBOX
+===================================== */
+
+input[type="checkbox"]{
+
+    width:20px;
+
+    height:20px;
+
+    accent-color:var(--accent);
+
+    cursor:pointer;
+
+    transform:scale(1.05);
+
+}
+
+/* =====================================
+          ADD OBJECTIVE
+===================================== */
+
+.task-input{
+
+    display:flex;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+}
+
+#taskInput{
+
+    flex:1;
+
+    min-width:250px;
+
+}
+
+#addTaskBtn{
+
+    min-width:180px;
+
+}
+
+/* =====================================
+            SCROLLBAR
+===================================== */
+
+.planner-table::-webkit-scrollbar{
+
+    height:10px;
+
+}
+
+.planner-table::-webkit-scrollbar-thumb{
+
+    background:var(--accent);
+
+    border-radius:20px;
+
+}
+
+.planner-table::-webkit-scrollbar-track{
+
+    background:rgba(255,255,255,.08);
+
+}
+
+/* =====================================
+          TABLE ANIMATION
+===================================== */
+
+#plannerTable tbody tr{
+
+    animation:fadeRow .35s ease;
+
+}
+
+@keyframes fadeRow{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(12px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+/* =====================================
+            BOTTOM GRID
+===================================== */
+
+.bottom-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(320px,1fr));
+
+    gap:24px;
+
+    margin-bottom:30px;
+
+}
+
+/* =====================================
+               CARDS
+===================================== */
+
+.card{
+
+    padding:24px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+
+    0 0 30px color-mix(in srgb,var(--accent) 35%,transparent);
+
+}
+
+.card h2{
+
+    font-family:'Orbitron',sans-serif;
+
+    font-size:1.2rem;
+
+    letter-spacing:1px;
+
+}
+
+.card h3{
+
+    font-size:1rem;
+
+    opacity:.9;
+
+}
+
+/* =====================================
+             TODO
+===================================== */
+
+.todo-input{
+
+    display:flex;
+
+    gap:12px;
+
+}
+
+.todo-input input{
+
+    flex:1;
+
+}
+
+#todoList{
+
+    list-style:none;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+#todoList li{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:10px 14px;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.06);
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+#todoList li:hover{
+
+    background:rgba(255,255,255,.12);
+
+}
+
+/* =====================================
+             NOTES
+===================================== */
+
+#notes{
+
+    min-height:220px;
+
+    resize:vertical;
+
+    line-height:1.6;
+
+}
+
+/* =====================================
+          SUGGESTIONS
+===================================== */
+
+.suggestion-list,
+
+.saved-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.suggestion-item,
+
+.saved-item{
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:12px;
+
+    padding:12px 14px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.suggestion-item:hover,
+
+.saved-item:hover{
+
+    background:rgba(255,255,255,.15);
+
+    transform:translateX(4px);
+
+}
+
+.saved-item input{
+
+    accent-color:var(--accent);
+
+}
+
+/* =====================================
+             SPOTIFY
+===================================== */
+
+.spotify-section{
+
+    padding:28px;
+
+    margin-bottom:28px;
+
+}
+
+.spotify-section h2{
+
+    font-family:'Orbitron',sans-serif;
+
+    margin-bottom:18px;
+
+}
+
+.spotify-input-row{
+
+    display:flex;
+
+    gap:14px;
+
+    margin-bottom:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.spotify-input-row input{
+
+    flex:1;
+
+    min-width:250px;
+
+}
+
+#spotifyFrame{
+
+    border:none;
+
+    width:100%;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+}
+
+/* =====================================
+             FOOTER
+===================================== */
+
+.footer{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 28px;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    opacity:.9;
+
+}
+
+/* =====================================
+          INPUT FOCUS
+===================================== */
+
+input:focus,
+
+textarea:focus,
+
+select:focus{
+
+    border-color:var(--accent);
+
+    box-shadow:
+
+    0 0 15px color-mix(in srgb,var(--accent) 45%,transparent);
+
+}
+
+/* =====================================
+           FLOATING GLOW
+===================================== */
+
+@keyframes glow{
+
+    0%{
+
+        box-shadow:
+
+        0 0 12px rgba(255,255,255,.08);
+
+    }
+
+    50%{
+
+        box-shadow:
+
+        0 0 28px color-mix(in srgb,var(--accent) 35%,transparent);
+
+    }
+
+    100%{
+
+        box-shadow:
+
+        0 0 12px rgba(255,255,255,.08);
+
+    }
+
+}
+
+.glass{
+
+    animation:
+
+    glow 5s infinite ease-in-out;
+
+}
+
+/* =====================================
+          FADE IN
+===================================== */
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(18px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.header,
+
+.radio-box,
+
+.motivation-box,
+
+.planner-box,
+
+.card,
+
+.spotify-section,
+
+.footer{
+
+    animation:
+
+    fade .6s ease;
+
+}
+
+/* =====================================
+           RESPONSIVE
+===================================== */
+
+@media(max-width:950px){
+
+    .header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:20px;
+
+    }
+
+    .planner-top{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .planner-buttons{
+
+        width:100%;
+
+    }
+
+    .planner-buttons button{
+
+        flex:1;
+
+    }
+
+    .spotify-input-row{
+
+        flex-direction:column;
+
+    }
+
+}
+
+@media(max-width:650px){
+
+    .title{
+
+        font-size:1.7rem;
+
+    }
+
+    .radio-row{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+    .task-input{
+
+        flex-direction:column;
+
+    }
+
+    .todo-input{
+
+        flex-direction:column;
+
+    }
+
+    .bottom-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+/* =====================================
+          SCROLLBAR
+===================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+    height:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--accent);
+
+    border-radius:20px;
+
+}

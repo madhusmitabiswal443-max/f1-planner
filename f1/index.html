@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>F1 Race Engineer Dashboard</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;800&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+<div class="background-overlay"></div>
+
+<div class="container">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="glass header">
+
+        <div class="header-left">
+
+            <h1 class="title">
+
+                🏁 F1 RACE ENGINEER DASHBOARD
+
+            </h1>
+
+            <p class="subtitle">
+
+                Your personal pit wall.
+
+            </p>
+
+        </div>
+
+        <div class="header-right">
+
+            <label>
+
+                Current Team
+
+            </label>
+
+            <select id="teamSelect">
+
+                <option value="ferrari">
+                    Ferrari
+                </option>
+
+                <option value="mclaren">
+                    McLaren
+                </option>
+
+                <option value="redbull">
+                    Red Bull
+                </option>
+
+                <option value="mercedes">
+                    Mercedes
+                </option>
+
+                <option value="rb">
+                    Racing Bulls
+                </option>
+
+                <option value="astonmartin">
+                    Aston Martin
+                </option>
+
+                <option value="cadillac">
+                    Cadillac
+                </option>
+
+                <option value="williams">
+                    Williams
+                </option>
+
+                <option value="haas">
+                    Haas
+                </option>
+
+                <option value="audi">
+                    Audi
+                </option>
+
+                <option value="alpine">
+                    Alpine
+                </option>
+
+            </select>
+
+        </div>
+
+    </header>
+
+    <!-- ================= DRIVER RADIO ================= -->
+
+    <section class="glass radio-box">
+
+        <h2>
+
+            📻 Driver Radio
+
+        </h2>
+
+        <div class="radio-row">
+
+            <span id="radioMessage">
+
+                Engineer: Push now. Great pace.
+
+            </span>
+
+            <button id="newRadio">
+
+                New Radio
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ================= MOTIVATION ================= -->
+
+    <section class="glass motivation-box">
+
+        <span id="motivationText">
+
+            Consistency wins championships.
+
+        </span>
+
+    </section>
+
+    <!-- ================= WEEKLY PLANNER ================= -->
+
+    <section class="glass planner-box">
+
+        <div class="planner-top">
+
+            <h2>
+
+                📅 Race Week Planner
+
+            </h2>
+
+            <div class="planner-buttons">
+
+                <button id="prevWeek">
+
+                    ◀ Previous
+
+                </button>
+
+                <button id="currentWeek">
+
+                    🏁 Current Week
+
+                </button>
+
+                <button id="nextWeek">
+
+                    Next ▶
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="progress-wrapper">
+
+            <div class="progress-bar">
+
+                <div id="progressFill">
+
+                </div>
+
+            </div>
+
+            <span id="progressText">
+
+                0%
+
+            </span>
+
+        </div>
+
+        <div class="planner-table">
+
+            <table id="plannerTable">
+
+                <thead>
+
+                    <tr id="daysRow">
+
+                        <th>
+
+                            Objectives
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="taskBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="task-input">
+
+            <input
+                   id="taskInput"
+                   type="text"
+                   placeholder="Add today's race objective...">
+
+            <button
+                    id="addTaskBtn">
+
+                ➕ Add Objective
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ================= LOWER GRID ================= -->
+
+    <section class="bottom-grid">
+
+
+    <!-- ================= PIT WALL ORDERS ================= -->
+
+        <div class="glass card">
+
+            <h2>
+
+                📋 Pit Wall Orders
+
+            </h2>
+
+            <div class="todo-input">
+
+                <input
+                       type="text"
+                       id="todoInput"
+                       placeholder="Add an instruction...">
+
+                <button
+                        id="addTodoBtn">
+
+                    +
+
+                </button>
+
+            </div>
+
+            <ul id="todoList">
+
+            </ul>
+
+        </div>
+
+        <!-- ================= ENGINEER NOTES ================= -->
+
+        <div class="glass card">
+
+            <h2>
+
+                📝 Engineer Notes
+
+            </h2>
+
+            <textarea
+                      id="notes"
+                      placeholder="Write anything..."></textarea>
+
+        </div>
+
+        <!-- ================= GARAGE IDEAS ================= -->
+
+        <div class="glass card">
+
+            <h2>
+
+                💡 Garage Ideas
+
+            </h2>
+
+            <div
+                 id="ideaSuggestions"
+                 class="suggestion-list">
+
+            </div>
+
+            <button
+                    id="refreshIdeas">
+
+                🔄 New Ideas
+
+            </button>
+
+            <h3>
+
+                Saved Ideas
+
+            </h3>
+
+            <div
+                 id="savedIdeas"
+                 class="saved-list">
+
+            </div>
+
+        </div>
+
+        <!-- ================= DRIVER LIBRARY ================= -->
+
+        <div class="glass card">
+
+            <h2>
+
+                📚 Driver Library
+
+            </h2>
+
+            <div
+                 id="bookSuggestions"
+                 class="suggestion-list">
+
+            </div>
+
+            <button
+                    id="refreshBooks">
+
+                📖 New Books
+
+            </button>
+
+            <h3>
+
+                Reading List
+
+            </h3>
+
+            <div
+                 id="savedBooks"
+                 class="saved-list">
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= SPOTIFY ================= -->
+
+    <section class="glass spotify-section">
+
+        <h2>
+
+            🎧 Team Radio Playlist
+
+        </h2>
+
+        <div class="spotify-input-row">
+
+            <input
+                   type="text"
+                   id="spotifyInput"
+                   placeholder="Paste your Spotify playlist link">
+
+            <button
+                    id="loadSpotify">
+
+                Load Playlist
+
+            </button>
+
+        </div>
+
+        <iframe
+                id="spotifyFrame"
+                style="border-radius:14px"
+                src=""
+                width="100%"
+                height="352"
+                frameborder="0"
+                allowfullscreen
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+
+        </iframe>
+
+    </section>
+        <!-- ================= FOOTER ================= -->
+
+    <footer class="glass footer">
+
+        <div class="footer-left">
+
+            <span>
+
+                🏎️ Built for Formula 1 fans. By Aarohi ♠
+
+            </span>
+
+        </div>
+
+        <div class="footer-right">
+
+            <span id="currentDate">
+
+            </span>
+
+        </div>
+
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
